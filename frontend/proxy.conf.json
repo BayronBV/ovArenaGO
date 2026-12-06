@@ -1,0 +1,23 @@
+{
+  "/socket.io": {
+    "target": "http://127.0.0.1:3920",
+    "secure": false,
+    "ws": true
+  },
+  "/api": {
+    "target": "http://127.0.0.1:3920",
+    "secure": false
+  },
+  "/assets/logos": {
+    "target": "http://127.0.0.1:3920",
+    "secure": false
+  },
+  "/assets/ddragon": {
+    "target": "http://127.0.0.1:3920",
+    "secure": false
+  },
+  "/debug": {
+    "target": "http://127.0.0.1:3920",
+    "secure": false
+  }
+}

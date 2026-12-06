@@ -1,0 +1,37 @@
+# Dependencias
+node_modules/
+
+# Compilados
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+out-tsc/
+
+# Datos locales del backend (se regeneran al arrancar)
+backend/data/ddragon/*
+!backend/data/ddragon/.gitkeep
+backend/data/logos/*
+!backend/data/logos/.gitkeep
+backend/data/series.json
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores y agentes locales
+.idea/
+.vscode/
+*.swp
+.cursor/
+.claude/

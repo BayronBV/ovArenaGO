@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.fit {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.fit.solid {
+  background: #050505;
+}
+
+.sizer {
+  position: relative;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+}

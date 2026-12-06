@@ -1,0 +1,208 @@
+<h1 class="brand-title"><img src="/brand/arenago-icon.png" alt="" /> ArenaGo control</h1>
+
+@if (state.source(); as source) {
+  <p>
+    Fuente {{ source.mode }} · fase {{ state.phase() }} · LCU {{ source.lcu }} ·
+    partida {{ source.liveClient }} · Data Dragon {{ source.ddragon }}
+    @if (source.detail) {
+      · {{ source.detail }}
+    }
+  </p>
+}
+
+<p>
+  <a routerLink="/overlay/draft">Overlay draft</a>
+  ·
+  <a routerLink="/overlay/ingame">Overlay partida</a>
+  ·
+  <a href="http://127.0.0.1:3920/debug" target="_blank" rel="noreferrer">Debug JSON</a>
+</p>
+
+@if (form(); as model) {
+  <section>
+    <h2>Serie</h2>
+    <p>Marcador en el servidor: {{ state.series()?.teams?.home?.score }} - {{ state.series()?.teams?.away?.score }}</p>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Título</mat-label>
+        <input matInput [value]="model.title" (input)="patch('title', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Formato</mat-label>
+        <mat-select [value]="model.format" (selectionChange)="setFormat($event.value)">
+          <mat-option value="BO1">BO1</mat-option>
+          <mat-option value="BO3">BO3</mat-option>
+          <mat-option value="BO5">BO5</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Juego</mat-label>
+        <input matInput type="number" [value]="model.gameIndex" (input)="patch('gameIndex', number($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Parche</mat-label>
+        <input matInput [value]="model.patch" (input)="patch('patch', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Locale</mat-label>
+        <input matInput [value]="model.locale" (input)="patch('locale', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Lado azul</mat-label>
+        <mat-select [value]="model.blueSide" (selectionChange)="setBlueSide($event.value)">
+          <mat-option value="home">home</mat-option>
+          <mat-option value="away">away</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Azul nombre</mat-label>
+        <input matInput [value]="model.homeName" (input)="patch('homeName', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tag</mat-label>
+        <input matInput [value]="model.homeTag" (input)="patch('homeTag', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Score</mat-label>
+        <input matInput type="number" [value]="model.homeScore" (input)="patch('homeScore', number($event))" />
+      </mat-form-field>
+      <label>Logo <input type="file" accept="image/*" (change)="upload('home', $event)" /></label>
+    </div>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Rojo nombre</mat-label>
+        <input matInput [value]="model.awayName" (input)="patch('awayName', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Tag</mat-label>
+        <input matInput [value]="model.awayTag" (input)="patch('awayTag', text($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Score</mat-label>
+        <input matInput type="number" [value]="model.awayScore" (input)="patch('awayScore', number($event))" />
+      </mat-form-field>
+      <label>Logo <input type="file" accept="image/*" (change)="upload('away', $event)" /></label>
+    </div>
+    <mat-checkbox [checked]="model.showPlayerNames" (change)="patch('showPlayerNames', $event.checked)">
+      Mostrar nombres
+    </mat-checkbox>
+    <div class="row">
+      <mat-form-field appearance="outline">
+        <mat-label>Override lado</mat-label>
+        <mat-select [value]="overrideSide()" (selectionChange)="setSide(overrideSide, $event.value)">
+          <mat-option value="ORDER">ORDER</mat-option>
+          <mat-option value="CHAOS">CHAOS</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Slot</mat-label>
+        <input matInput type="number" [value]="overrideSlot()" (input)="overrideSlot.set(number($event))" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Nombre</mat-label>
+        <input matInput [value]="overrideName()" (input)="overrideName.set(text($event))" />
+      </mat-form-field>
+      <button mat-stroked-button type="button" (click)="addOverride()">Agregar override</button>
+    </div>
+    <ul>
+      @for (entry of model.nameOverrides; track entry.side + entry.slot) {
+        <li>
+          {{ entry.side }} {{ entry.slot }} {{ entry.name }}
+          <button mat-button type="button" (click)="removeOverride(entry.side, entry.slot)">Quitar</button>
+        </li>
+      }
+    </ul>
+    <button mat-flat-button type="button" (click)="save()">Guardar serie</button>
+    <button mat-stroked-button type="button" (click)="syncPatch()">Sincronizar parche</button>
+  </section>
+} @else {
+  <p>Conectando con el servidor…</p>
+}
+
+<section>
+  <h2>Fuente</h2>
+  <button mat-flat-button type="button" (click)="setSource('mock')">Mock</button>
+  <button mat-stroked-button type="button" (click)="setSource('live')">Live</button>
+</section>
+
+<section>
+  <h2>Simulador</h2>
+  <button mat-flat-button type="button" (click)="mock('play')">Play</button>
+  <button mat-stroked-button type="button" (click)="mock('pause')">Pausa</button>
+  <mat-form-field appearance="outline">
+    <mat-label>Velocidad</mat-label>
+    <mat-select [value]="speed()" (selectionChange)="setSpeed($event.value)">
+      <mat-option [value]="1">1</mat-option>
+      <mat-option [value]="2">2</mat-option>
+      <mat-option [value]="5">5</mat-option>
+      <mat-option [value]="10">10</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <button mat-stroked-button type="button" (click)="jumpDraft()">Saltar a draft</button>
+  <mat-form-field appearance="outline">
+    <mat-label>Segundo de partida</mat-label>
+    <input matInput type="number" [value]="jumpTime()" (input)="jumpTime.set(number($event))" />
+  </mat-form-field>
+  <button mat-stroked-button type="button" (click)="jumpGame()">Saltar a partida</button>
+</section>
+
+<section>
+  <h2>Evento de prueba</h2>
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo</mat-label>
+    <mat-select [value]="eventType()" (selectionChange)="setEventType($event.value)">
+      <mat-option value="FirstBlood">FirstBlood</mat-option>
+      <mat-option value="Ace">Ace</mat-option>
+      <mat-option value="dragon">dragon</mat-option>
+      <mat-option value="elder">elder</mat-option>
+      <mat-option value="voidgrub">voidgrub</mat-option>
+      <mat-option value="herald">herald</mat-option>
+      <mat-option value="baron">baron</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Lado</mat-label>
+    <mat-select [value]="eventSide()" (selectionChange)="setSide(eventSide, $event.value)">
+      <mat-option value="ORDER">ORDER</mat-option>
+      <mat-option value="CHAOS">CHAOS</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <button mat-flat-button type="button" (click)="emitTest()">Disparar</button>
+  <p>Último evento: {{ state.events().at(-1)?.type || "ninguno" }} {{ state.events().at(-1)?.side }}</p>
+</section>
+
+<section>
+  <h2>Sello manual de objetivo</h2>
+  <mat-form-field appearance="outline">
+    <mat-label>Objetivo</mat-label>
+    <mat-select [value]="stampObjective()" (selectionChange)="setStampObjective($event.value)">
+      <mat-option value="dragon">dragon</mat-option>
+      <mat-option value="elder">elder</mat-option>
+      <mat-option value="voidgrub">voidgrub</mat-option>
+      <mat-option value="herald">herald</mat-option>
+      <mat-option value="baron">baron</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Lado</mat-label>
+    <mat-select [value]="stampSide()" (selectionChange)="setSide(stampSide, $event.value)">
+      <mat-option value="ORDER">ORDER</mat-option>
+      <mat-option value="CHAOS">CHAOS</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Dragón</mat-label>
+    <mat-select [value]="dragonType()" (selectionChange)="setDragonType($event.value)">
+      <mat-option value="Air">Air</mat-option>
+      <mat-option value="Earth">Earth</mat-option>
+      <mat-option value="Fire">Fire</mat-option>
+      <mat-option value="Water">Water</mat-option>
+      <mat-option value="Hextech">Hextech</mat-option>
+      <mat-option value="Chemtech">Chemtech</mat-option>
+      <mat-option value="Elder">Elder</mat-option>
+    </mat-select>
+  </mat-form-field>
+  <button mat-flat-button type="button" (click)="stamp()">Sellar</button>
+</section>

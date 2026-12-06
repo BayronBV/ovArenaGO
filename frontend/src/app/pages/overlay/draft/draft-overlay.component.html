@@ -1,0 +1,68 @@
+<app-stage [solid]="true">
+  <div class="canvas">
+    <img class="watermark" src="/brand/arenago-wordmark.png" alt="" />
+
+    <svg class="corner tl" viewBox="0 0 240 96" aria-hidden="true">
+      <path d="M8 78 L52 28 H150 L172 6 H232" />
+      <path class="white" d="M28 90 L78 36 H168" />
+    </svg>
+    <svg class="corner tr" viewBox="0 0 240 96" aria-hidden="true">
+      <path d="M232 78 L188 28 H90 L68 6 H8" />
+      <path class="white" d="M212 90 L162 36 H72" />
+    </svg>
+    <svg class="corner bl" viewBox="0 0 240 96" aria-hidden="true">
+      <path d="M8 18 L52 68 H150 L172 90 H232" />
+      <path class="white" d="M28 6 L78 60 H168" />
+    </svg>
+    <svg class="corner br" viewBox="0 0 240 96" aria-hidden="true">
+      <path d="M232 18 L188 68 H90 L68 90 H8" />
+      <path class="white" d="M212 6 L162 60 H72" />
+    </svg>
+
+    <header>
+      <p class="kicker">SELECCIÓN DE CAMPEONES</p>
+      <p class="clock" [class.urgent]="clock().urgent">{{ clock().label }}</p>
+    </header>
+
+    <div class="columns">
+      @for (side of sides; track side) {
+        <section class="team" [class.chaos]="side === 'CHAOS'">
+          <div class="bans">
+            @for (ban of bans(side); track $index) {
+              <app-draft-slot
+                kind="ban"
+                [side]="side"
+                [status]="ban?.status ?? 'idle'"
+                [championKey]="banKey(ban)"
+                [patch]="patch()"
+              />
+            }
+          </div>
+          <div class="picks">
+            @for (pick of picks(side); track pick.cellId) {
+              <app-draft-slot
+                kind="pick"
+                [side]="side"
+                [status]="pick.status"
+                [championKey]="pick.championKey"
+                [championName]="championLabel(pick)"
+                [name]="pick.displayName"
+                [patch]="patch()"
+                [spell1]="pick.spell1Id"
+                [spell2]="pick.spell2Id"
+              />
+            }
+          </div>
+        </section>
+      }
+    </div>
+
+    <footer>
+      <strong class="tag">{{ tag('ORDER') }}</strong>
+      <span class="rule order"></span>
+      <img class="mark" src="/brand/arenago-icon.png" alt="ArenaGo" />
+      <span class="rule chaos"></span>
+      <strong class="tag">{{ tag('CHAOS') }}</strong>
+    </footer>
+  </div>
+</app-stage>

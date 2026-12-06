@@ -1,0 +1,25 @@
+<app-stage>
+  <div class="canvas">
+    <img class="brand" src="/brand/arenago-wordmark.png" alt="ArenaGo" />
+    @if (state.live(); as live) {
+      @if (state.series(); as series) {
+        <app-scorebug [live]="live" [series]="series" [clock]="clock()" />
+        @for (side of sides; track side) {
+          <app-player-rail
+            [class]="'rail rail-' + side"
+            [side]="side"
+            [players]="live.teams[side].players"
+            [patch]="series.patch"
+            [flashSlot]="flashSlot()"
+          />
+        }
+        <app-scoreboard
+          [live]="live"
+          [series]="series"
+          [patch]="series.patch"
+          [flashSlot]="flashSlot()"
+        />
+      }
+    }
+  </div>
+</app-stage>

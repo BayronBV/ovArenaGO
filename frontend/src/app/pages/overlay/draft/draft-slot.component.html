@@ -1,0 +1,36 @@
+<article
+  class="slot"
+  [class.pick]="kind() === 'pick'"
+  [class.ban]="kind() === 'ban'"
+  [class.order]="side() === 'ORDER'"
+  [class.chaos]="side() === 'CHAOS'"
+  [class.idle]="status() === 'idle'"
+  [class.hovering]="status() === 'hovering'"
+  [class.locked]="status() === 'locked'"
+  [@lock]="status()"
+>
+  <div class="portrait">
+    <span class="spin"></span>
+    @if (icon(); as src) {
+      <img [src]="src" alt="" [class.grey]="kind() === 'ban' && status() === 'locked'" />
+    }
+    @if (kind() === 'ban' && status() === 'locked') {
+      <span class="cross"></span>
+    }
+  </div>
+  @if (kind() === 'pick') {
+    <div class="meta">
+      <p class="player">{{ name() || '—' }}</p>
+      @if (status() !== 'idle' && championName()) {
+        <p class="champ">{{ championName() }}</p>
+      }
+      @if (status() !== 'idle' && spells().length) {
+        <div class="spells">
+          @for (spell of spells(); track spell) {
+            <img [src]="spell" alt="" />
+          }
+        </div>
+      }
+    </div>
+  }
+</article>

@@ -1,0 +1,144 @@
+.canvas {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #161616 0%, #070709 68%);
+  color: #f4f4f4;
+}
+
+.watermark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 640px;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 240px;
+  height: 96px;
+  fill: none;
+  stroke: #ff5a1f;
+  stroke-width: 7;
+  stroke-linejoin: miter;
+}
+
+.corner .white {
+  stroke: #f4f4f4;
+  stroke-width: 3;
+}
+
+.corner.tl { top: 22px; left: 22px; }
+.corner.tr { top: 22px; right: 22px; }
+.corner.bl { bottom: 22px; left: 22px; }
+.corner.br { bottom: 22px; right: 22px; }
+
+header {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  font-family: Rajdhani, sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.42em;
+}
+
+.clock {
+  margin: 8px 0 0;
+  font-family: Teko, sans-serif;
+  font-weight: 600;
+  font-size: 168px;
+  line-height: 0.82;
+}
+
+.clock.urgent {
+  color: #ff5a1f;
+  animation: pulse 0.7s ease-in-out infinite;
+}
+
+.columns {
+  position: absolute;
+  top: 292px;
+  left: 72px;
+  right: 72px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.team {
+  width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bans,
+.picks {
+  display: flex;
+  gap: 14px;
+}
+
+.picks {
+  flex-direction: column;
+}
+
+.team.chaos .bans {
+  flex-direction: row-reverse;
+}
+
+.team.chaos .picks {
+  align-items: flex-end;
+}
+
+footer {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  bottom: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.tag {
+  min-width: 220px;
+  font-family: Teko, sans-serif;
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tag:first-child { text-align: right; }
+.tag:last-child { text-align: left; }
+
+.rule {
+  width: 280px;
+  height: 3px;
+}
+
+.rule.order { background: linear-gradient(90deg, transparent, #ff5a1f); }
+.rule.chaos { background: linear-gradient(90deg, #f4f4f4, transparent); }
+
+.mark {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  object-fit: contain;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.4; }
+}

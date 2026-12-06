@@ -1,0 +1,39 @@
+<section class="board">
+  <div class="table">
+    @for (side of sides; track side) {
+      <div class="group" [class.chaos]="side === 'CHAOS'">
+        @for (player of players(side); track player.slot) {
+          <div class="line" [class.flash]="flashing(player)" [class.dead]="player.isDead">
+            <b>{{ player.level }}</b>
+            <span class="champ">
+              @if (champion(player); as src) {
+                <img [src]="src" alt="" />
+              }
+            </span>
+            <span class="items">
+              @for (item of items(player); track $index) {
+                <i>
+                  @if (item) {
+                    <img [src]="item" alt="" />
+                  }
+                </i>
+              }
+            </span>
+            <span class="kda">{{ player.kills }}/{{ player.deaths }}/{{ player.assists }}</span>
+            <span class="cs">{{ player.creepScore }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+  <aside class="logos">
+    @for (side of sides; track side) {
+      <div class="badge" [class.chaos]="side === 'CHAOS'">
+        @if (logo(side); as src) {
+          <img [src]="src" alt="" />
+        }
+        <strong>{{ tag(side) }}</strong>
+      </div>
+    }
+  </aside>
+</section>

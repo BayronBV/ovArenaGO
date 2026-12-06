@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.board {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.table {
+  display: flex;
+  gap: 18px;
+  padding: 10px 12px;
+  background: rgba(7, 7, 9, 0.88);
+  border-top: 2px solid #ff5a1f;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 28px 28px 156px 72px 36px;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  color: #f4f4f4;
+}
+
+.line.dead {
+  opacity: 0.5;
+}
+
+.line.flash {
+  animation: flash 700ms ease-out;
+}
+
+.line b,
+.kda,
+.cs {
+  font-family: Teko, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.champ,
+.champ img,
+.items i,
+.items img {
+  width: 24px;
+  height: 24px;
+}
+
+.champ {
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #222;
+}
+
+.champ img,
+.items img {
+  object-fit: cover;
+}
+
+.items {
+  display: flex;
+  gap: 2px;
+}
+
+.items i {
+  display: block;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.kda,
+.cs {
+  text-align: right;
+}
+
+.group.chaos .line b {
+  color: #ffb199;
+}
+
+.logos {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 180px;
+  padding: 12px;
+  background: rgba(7, 7, 9, 0.88);
+  border-top: 2px solid #f4f4f4;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.badge strong {
+  font-family: Rajdhani, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+}
+
+@keyframes flash {
+  0% { background: rgba(255, 90, 31, 0.7); }
+  100% { background: transparent; }
+}

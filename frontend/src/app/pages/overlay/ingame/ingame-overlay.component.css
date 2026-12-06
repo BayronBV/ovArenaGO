@@ -1,0 +1,42 @@
+.canvas {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: transparent;
+}
+
+app-scorebug {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 980px;
+  transform: translateX(-50%);
+}
+
+.rail-ORDER {
+  position: absolute;
+  top: 140px;
+  left: 24px;
+}
+
+.rail-CHAOS {
+  position: absolute;
+  top: 140px;
+  right: 24px;
+}
+
+app-scoreboard {
+  position: absolute;
+  left: 70px;
+  bottom: 28px;
+}
+
+.brand {
+  position: absolute;
+  right: 36px;
+  bottom: 36px;
+  width: 340px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}

@@ -1,0 +1,28 @@
+<header class="bug">
+  @for (side of sides; track side) {
+    <div class="side" [class.chaos]="side === 'CHAOS'">
+      <span class="logo">
+        @if (logo(side); as src) {
+          <img [src]="src" alt="" />
+        } @else {
+          {{ team(side).tag.slice(0, 2) }}
+        }
+      </span>
+      <strong class="tag">{{ team(side).tag }}</strong>
+      <span class="series">{{ team(side).score }}</span>
+      <span class="gold">{{ gold(live().teams[side].itemGold) }}</span>
+      <span class="kills">{{ live().teams[side].kills }}</span>
+    </div>
+  }
+  <div class="center">
+    <p class="clock">{{ gameClock() }}</p>
+    <div class="objectives">
+      @for (objective of objectives(); track objective.id) {
+        <span class="obj" [attr.data-kind]="objective.id">
+          <i></i>
+          <em>{{ objective.time || objective.label }}</em>
+        </span>
+      }
+    </div>
+  </div>
+</header>

@@ -1,0 +1,34 @@
+<aside class="rail" [class.chaos]="side() === 'CHAOS'">
+  @for (player of players(); track player.slot) {
+    <div class="row" [class.dead]="player.isDead" [class.flash]="flashing(player)">
+      <div class="face">
+        @if (champion(player); as src) {
+          <img [src]="src" alt="" />
+        }
+        <b>{{ player.level }}</b>
+      </div>
+      <div class="info">
+        <strong>{{ player.displayName }}</strong>
+        <div class="loadout">
+          <span class="spells">
+            @if (spell(player.spell1Id); as src) {
+              <img [src]="src" alt="" />
+            }
+            @if (spell(player.spell2Id); as src) {
+              <img [src]="src" alt="" />
+            }
+          </span>
+          <span class="items">
+            @for (item of items(player); track $index) {
+              <i>
+                @if (item) {
+                  <img [src]="item" alt="" />
+                }
+              </i>
+            }
+          </span>
+        </div>
+      </div>
+    </div>
+  }
+</aside>

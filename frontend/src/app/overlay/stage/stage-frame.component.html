@@ -1,0 +1,7 @@
+<div class="fit" [class.solid]="solid()" [attr.data-canvas]="solid() ? 'solid' : 'transparent'">
+  <div class="sizer" [style.width.px]="frame().width" [style.height.px]="frame().height">
+    <div class="stage" [style.transform]="frame().transform">
+      <ng-content />
+    </div>
+  </div>
+</div>
